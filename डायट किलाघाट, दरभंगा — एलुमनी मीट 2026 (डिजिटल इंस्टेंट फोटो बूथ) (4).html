@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>डायट किलाघाट, दरभंगा — एलुमनी मीट 2026 | डिजिटल इंस्टेंट फोटो बूथ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@600;700;800&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #fdf8f3;
+            --card: #ffffff;
+            --border: #e7ddd3;
+            --text: #1f2937;
+            --muted: #64748b;
+            --primary: #8b1d35;
+            --primary-dark: #5a0f1f;
+            --accent: #d97706;
+            --success: #15803d;
+        }
+
+        html, body {
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.35;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Compact Top Header */
+        .app-header {
+            background: linear-gradient(135deg, #5a0f1f, #8b1d35);
+            color: #fff8eb;
+            text-align: center;
+            padding: 7px 12px 6px;
+            border-bottom: 2px solid #f59e0b;
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-header h1 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            line-height: 1.25;
+        }
+
+        .app-header p {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #fde68a;
+            margin-top: 1px;
+        }
+
+        /* Main Ultra-Compact Single-Screen Workspace */
+        .workspace {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 7px 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+        }
+
+        /* Centered Compact Live Poster Preview */
+        .preview-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1px 0;
+        }
+
+        .canvas-wrap {
+            height: 35vh;
+            max-height: 300px;
+            min-height: 200px;
+            width: auto;
+            aspect-ratio: 4 / 5;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #2b0a12;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .canvas-wrap.preview-pulse {
+            animation: previewPulse 0.34s ease-out;
+        }
+
+        @keyframes previewPulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.025); }
+            100% { transform: scale(1); }
+        }
+
+        @media (min-width: 640px) {
+            .canvas-wrap {
+                height: 38vh;
+                max-height: 335px;
+            }
+        }
+
+        #posterCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+            touch-action: pan-y;
+        }
+
+        /* Row 1: Camera & Gallery */
+        .upload-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+            font-size: 0.84rem;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-upload {
+            height: 40px;
+            padding: 0 8px;
+            color: #ffffff;
+            font-size: 0.8rem;
+        }
+
+        .btn-camera {
+            background: linear-gradient(135deg, #8b1d35, #b42343);
+        }
+
+        .btn-gallery {
+            background: linear-gradient(135deg, #d97706, #b45309);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        /* Row 2: Single Name & Session Row */
+        .input-row {
+            display: grid;
+            grid-template-columns: 1.3fr 0.85fr;
+            gap: 8px;
+        }
+
+        .text-input, .select-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            color: var(--text);
+            background: #ffffff;
+            outline: none;
+        }
+
+        .text-input:focus, .select-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 29, 53, 0.14);
+        }
+
+        /* Row 3: Compact 5-Tab Bar + Active Panel */
+        .tabs-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .tab-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            background: #f5efe8;
+            padding: 3px;
+            border-radius: 9px;
+        }
+
+        /* Eye-catching Shimmer + Pulsing Dot on ALL 5 Tabs */
+        .tab-btn {
+            border: none;
+            background: linear-gradient(135deg, #fffdf7, #fef3c7);
+            color: #7c2d12;
+            box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.42);
+            font-family: inherit;
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 7px 2px;
+            border-radius: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
+            animation: tabShimmer 3.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .tab-btn:nth-child(2)::after { animation-delay: 0.35s; }
+        .tab-btn:nth-child(3)::after { animation-delay: 0.7s; }
+        .tab-btn:nth-child(4)::after { animation-delay: 1.05s; }
+        .tab-btn:nth-child(5)::after { animation-delay: 1.4s; }
+
+        .tab-btn .tab-ico {
+            display: inline-block;
+            animation: tabWiggle 2.8s infinite ease-in-out;
+        }
+
+        .tab-btn:nth-child(2) .tab-ico { animation-delay: 0.3s; }
+        .tab-btn:nth-child(3) .tab-ico { animation-delay: 0.6s; }
+        .tab-btn:nth-child(4) .tab-ico { animation-delay: 0.9s; }
+        .tab-btn:nth-child(5) .tab-ico { animation-delay: 1.2s; }
+
+        .tab-dot {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #f59e0b;
+            box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75);
+            animation: dotPulse 1.6s infinite;
+            pointer-events: none;
+        }
+
+        .tab-btn.visited .tab-dot,
+        .tab-btn.active .tab-dot {
+            display: none;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #6b1326, #8b1d35);
+            color: #fff8eb;
+            box-shadow: 0 2px 6px rgba(139, 29, 53, 0.32), inset 0 0 0 1.5px #f59e0b;
+        }
+
+        .tab-btn.active::after {
+            background: linear-gradient(110deg, transparent 20%, rgba(253, 230, 138, 0.3) 50%, transparent 80%);
+        }
+
+        @keyframes tabShimmer {
+            0%, 60% { left: -130%; }
+            100% { left: 155%; }
+        }
+
+        @keyframes tabWiggle {
+            0%, 72%, 100% { transform: rotate(0deg) scale(1); }
+            80% { transform: rotate(-11deg) scale(1.12); }
+            88% { transform: rotate(10deg) scale(1.12); }
+            95% { transform: rotate(-4deg) scale(1.04); }
+        }
+
+        @keyframes dotPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: tabFadePop 0.2s ease-out;
+        }
+
+        @keyframes tabFadePop {
+            from { opacity: 0; transform: translateY(3px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .row-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        .chip-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            border-radius: 8px;
+            padding: 6px 4px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.14s ease;
+        }
+
+        .chip-btn:active {
+            transform: scale(0.95);
+        }
+
+        .chip-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Color Swatches (5 in 1 row) */
+        .theme-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        .theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 4px 2px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #334155;
+            transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.93);
+        }
+
+        .theme-btn.active {
+            border-color: var(--primary);
+            background: #fff7ed;
+        }
+
+        .swatch {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Adjust Panel */
+        .adjust-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .adjust-hint {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--muted);
+            padding: 1px 0;
+        }
+
+        .adjust-hint.hidden {
+            display: none;
+        }
+
+        .adjust-row-btns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 1.35fr 0.9fr;
+            gap: 5px;
+        }
+
+        .mini-icon-btn {
+            height: 34px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--text);
+            user-select: none;
+            -webkit-user-select: none;
+            white-space: nowrap;
+        }
+
+        .mini-icon-btn:active {
+            background: #fef3c7;
+            border-color: #d97706;
+            transform: scale(0.95);
+        }
+
+        .zoom-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .zoom-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--primary);
+            height: 5px;
+            cursor: pointer;
+        }
+
+        .zoom-val {
+            min-width: 38px;
+            text-align: right;
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+
+        /* Sticky Bottom Action Bar + Clear Credit */
+        .bottom-dock {
+            position: sticky;
+            bottom: 0;
+            z-index: 40;
+            background: rgba(253, 248, 243, 0.97);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border);
+            padding: 7px 10px 6px;
+            box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .bottom-inner {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 8px;
+        }
+
+        .btn-download {
+            height: 42px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #15803d, #16a34a);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+        }
+
+        .btn-share {
+            height: 42px;
+            font-size: 0.88rem;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+        }
+
+        .credit-line {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #475569;
+            letter-spacing: 0.3px;
+            margin-top: 2px;
+        }
+
+        /* Shared Modal Backdrop */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.76);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 390px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-head {
+            background: linear-gradient(135deg, #5a0f1f, #8b1d35);
+            color: #ffffff;
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.35rem;
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+        }
+
+        .modal-video-wrap {
+            background: #000000;
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #cameraVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-actions {
+            padding: 10px 12px 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        /* Download Success Popup */
+        .success-body {
+            padding: 20px 18px 16px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 2.4rem;
+            margin-bottom: 6px;
+        }
+
+        .success-title {
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: #15803d;
+            margin-bottom: 8px;
+        }
+
+        .success-msg {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.5;
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .success-actions {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 8px;
+        }
+
+        .btn-ok {
+            height: 42px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 0.88rem;
+        }
+
+        .modal-credit {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #475569;
+            letter-spacing: 0.3px;
+        }
+
+        .reminder-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-fill-info {
+            height: 42px;
+            background: linear-gradient(135deg, #8b1d35, #b42343);
+            color: #ffffff;
+            font-size: 0.88rem;
+        }
+
+        .btn-skip-download {
+            height: 38px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            font-size: 0.82rem;
+        }
+
+        /* Toast & Confetti */
+        .toast {
+            position: fixed;
+            bottom: 82px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 120;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 115;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Compact Top Header -->
+    <header class="app-header">
+        <h1>डायट किलाघाट, दरभंगा — एलुमनी मीट 2026</h1>
+        <p>डिजिटल इंस्टेंट फोटो बूथ</p>
+    </header>
+
+    <main class="workspace">
+        <!-- Centered Live Poster Preview -->
+        <section class="preview-stage" aria-label="लाइव पोस्टर प्रीव्यू">
+            <div class="canvas-wrap" id="canvasWrap">
+                <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+            </div>
+        </section>
+
+        <!-- Row 1: Camera & Gallery -->
+        <section class="upload-row">
+            <button type="button" id="cameraBtn" class="btn btn-upload btn-camera">📷 कैमरा से फोटो लें</button>
+            <button type="button" id="galleryBtn" class="btn btn-upload btn-gallery">🖼️ गैलरी से फोटो लें</button>
+            <input type="file" id="cameraInput" class="hidden-input" accept="image/*" capture="user">
+            <input type="file" id="galleryInput" class="hidden-input" accept="image/*">
+        </section>
+
+        <!-- Row 2: Single Name & Session Row -->
+        <section class="input-row">
+            <input type="text" id="nameInput" class="text-input" placeholder="यहाँ अपना नाम लिखें" maxlength="40" aria-label="यहाँ अपना नाम लिखें">
+            <input type="text" id="sessionInput" class="text-input" placeholder="सत्र (जैसे: 2024-26)" maxlength="24" aria-label="सत्र">
+        </section>
+
+        <!-- Row 3: Compact 5-Tab Bar (Default: Frame, NO Auto-Switch) -->
+        <section class="tabs-box">
+            <div class="tab-bar" role="tablist" aria-label="पोस्टर विकल्प">
+                <button type="button" class="tab-btn active visited" data-tab="frame" role="tab" aria-selected="true"><span class="tab-ico">🖼️</span> फ्रेम<span class="tab-dot"></span></button>
+                <button type="button" class="tab-btn" data-tab="color" role="tab" aria-selected="false"><span class="tab-ico">🎨</span> रंग<span class="tab-dot"></span></button>
+                <button type="button" class="tab-btn" data-tab="adjust" role="tab" aria-selected="false"><span class="tab-ico">🎛️</span> एडजस्ट<span class="tab-dot"></span></button>
+                <button type="button" class="tab-btn" data-tab="sticker" role="tab" aria-selected="false"><span class="tab-ico">✨</span> स्टिकर<span class="tab-dot"></span></button>
+                <button type="button" class="tab-btn" data-tab="line" role="tab" aria-selected="false"><span class="tab-ico">✍️</span> लाइन<span class="tab-dot"></span></button>
+            </div>
+
+            <!-- Tab 1: Frame (Default Active) -->
+            <div class="tab-panel active" id="panel-frame">
+                <div class="row-3">
+                    <button type="button" class="chip-btn frame-btn active" data-frame="circle">⭕ गोल</button>
+                    <button type="button" class="chip-btn frame-btn" data-frame="square">⬜ 1:1 चौकोर</button>
+                    <button type="button" class="chip-btn frame-btn" data-frame="portrait">🖼️ 3:4 पोर्ट्रेट</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Color Swatches -->
+            <div class="tab-panel" id="panel-color">
+                <div class="theme-row" id="themeGrid"></div>
+            </div>
+
+            <!-- Tab 3: Adjust -->
+            <div class="tab-panel" id="panel-adjust">
+                <div class="adjust-stack">
+                    <div class="adjust-hint" id="adjustHint">पहले ऊपर से फोटो चुनें, फिर यहाँ से एडजस्ट करें</div>
+                    <div class="adjust-row-btns">
+                        <button type="button" class="mini-icon-btn nudge-btn" data-dx="-18" data-dy="0" aria-label="बाएँ">⬅️</button>
+                        <button type="button" class="mini-icon-btn nudge-btn" data-dx="0" data-dy="-18" aria-label="ऊपर">⬆️</button>
+                        <button type="button" class="mini-icon-btn nudge-btn" data-dx="0" data-dy="18" aria-label="नीचे">⬇️</button>
+                        <button type="button" class="mini-icon-btn nudge-btn" data-dx="18" data-dy="0" aria-label="दाएँ">➡️</button>
+                        <button type="button" id="rotateBtn" class="mini-icon-btn" title="90° घुमाएँ" aria-label="90° घुमाएँ">🔄 90°</button>
+                        <button type="button" id="resetBtn" class="mini-icon-btn" title="रीसेट" aria-label="रीसेट">↺</button>
+                    </div>
+                    <div class="zoom-row">
+                        <label for="zoomSlider">ज़ूम:</label>
+                        <input type="range" id="zoomSlider" min="0.5" max="3.5" step="0.02" value="1">
+                        <span class="zoom-val" id="zoomVal">100%</span>
+                    </div>
+                    <div class="row-4">
+                        <button type="button" class="chip-btn filter-btn active" data-filter="none">ओरिजिनल</button>
+                        <button type="button" class="chip-btn filter-btn" data-filter="bright">ब्राइट</button>
+                        <button type="button" class="chip-btn filter-btn" data-filter="warm">वार्म</button>
+                        <button type="button" class="chip-btn filter-btn" data-filter="vintage">विंटेज</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Stickers (2x2 Grid) -->
+            <div class="tab-panel" id="panel-sticker">
+                <div class="row-2">
+                    <button type="button" class="chip-btn sticker-btn active" data-sticker="festive_reunion">🪔 फुल फेस्टिव</button>
+                    <button type="button" class="chip-btn sticker-btn" data-sticker="academic">🎓 एकेडमिक</button>
+                    <button type="button" class="chip-btn sticker-btn" data-sticker="traditional">🌺 पारंपरिक</button>
+                    <button type="button" class="chip-btn sticker-btn" data-sticker="classic">✨ क्लासिक</button>
+                </div>
+            </div>
+
+            <!-- Tab 5: Tagline -->
+            <div class="tab-panel" id="panel-line">
+                <select id="taglineSelect" class="select-input" aria-label="टैगलाइन चुनें"></select>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Bottom Action Bar + Clear Credit (App Footer ONLY) -->
+    <footer class="bottom-dock">
+        <div class="bottom-inner">
+            <div class="action-row">
+                <button type="button" id="downloadBtn" class="btn btn-download">⬇️ HD डाउनलोड</button>
+                <button type="button" id="shareBtn" class="btn btn-share">📤 शेयर करें</button>
+            </div>
+            <div class="credit-line">Made by Saif (2026-28)</div>
+        </div>
+    </footer>
+
+    <!-- Download Success Popup Modal -->
+    <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+        <div class="modal-box">
+            <div class="success-body">
+                <div class="success-icon">🎉</div>
+                <h2 class="success-title" id="downloadModalTitle">🎉 HD पोस्टर डाउनलोड हो गया!</h2>
+                <p class="success-msg">इसे अपने WhatsApp स्टेटस, Instagram स्टोरी और सोशल मीडिया पर ज़रूर साझा करें! ✨</p>
+                <div class="success-actions">
+                    <button type="button" id="modalShareBtn" class="btn btn-share">📤 अभी शेयर करें</button>
+                    <button type="button" id="modalCloseBtn" class="btn btn-ok">बंद करें</button>
+                </div>
+                <div class="modal-credit">Made by Saif (2026-28)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty Name/Session Reminder Modal -->
+    <div class="modal-backdrop" id="emptyReminderModal" role="dialog" aria-modal="true" aria-labelledby="reminderModalTitle">
+        <div class="modal-box">
+            <div class="success-body">
+                <div class="success-icon">📝</div>
+                <h2 class="success-title" id="reminderModalTitle" style="color:#8b1d35;">नाम और सत्र जोड़ें</h2>
+                <p class="success-msg">कृपया पहले अपना नाम और सत्र (Batch) लिख लें ताकि आपका एलुमनी पोस्टर और भी खास बने!</p>
+                <div class="reminder-actions">
+                    <button type="button" id="fillInfoBtn" class="btn btn-fill-info">✍️ नाम व सत्र लिखें</button>
+                    <button type="button" id="skipDownloadBtn" class="btn btn-skip-download">बिना नाम के डाउनलोड करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Camera Modal -->
+    <div class="modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-label="कैमरा">
+        <div class="modal-box">
+            <div class="modal-head">
+                <span>📷 लाइव कैमरा</span>
+                <button type="button" class="modal-close" id="closeCameraModal" aria-label="बंद करें">&times;</button>
+            </div>
+            <div class="modal-video-wrap">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="switchCameraBtn" class="btn btn-upload btn-gallery">🔄 कैमरा बदलें</button>
+                <button type="button" id="capturePhotoBtn" class="btn btn-upload btn-camera">📸 फोटो खींचें</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================
+            // 1. CONFIGURATION DATA
+            // =========================================================
+            var THEMES = {
+                maroon: {
+                    label: 'शाही मैरून',
+                    swatch: '#7f1d1d',
+                    bgTop: '#4a0715',
+                    bgMid: '#7f1d2e',
+                    bgBot: '#35050f',
+                    gold: '#f5b82e',
+                    goldLight: '#fde68a',
+                    plateBg: '#3b0712'
+                },
+                saffron: {
+                    label: 'केसरिया',
+                    swatch: '#c2410c',
+                    bgTop: '#7c2d12',
+                    bgMid: '#c2410c',
+                    bgBot: '#431407',
+                    gold: '#fbbf24',
+                    goldLight: '#fef08a',
+                    plateBg: '#5c1d0c'
+                },
+                peacock: {
+                    label: 'मोरपंखी',
+                    swatch: '#0f4c81',
+                    bgTop: '#082f49',
+                    bgMid: '#0e5a7a',
+                    bgBot: '#041c2c',
+                    gold: '#f5b82e',
+                    goldLight: '#fde68a',
+                    plateBg: '#06263b'
+                },
+                emerald: {
+                    label: 'पन्ना हरा',
+                    swatch: '#065f46',
+                    bgTop: '#022c22',
+                    bgMid: '#065f46',
+                    bgBot: '#022019',
+                    gold: '#f5b82e',
+                    goldLight: '#fef08a',
+                    plateBg: '#04382a'
+                },
+                purple: {
+                    label: 'राजसी बैंगनी',
+                    swatch: '#581c87',
+                    bgTop: '#2e1065',
+                    bgMid: '#581c87',
+                    bgBot: '#1e0842',
+                    gold: '#f5b82e',
+                    goldLight: '#fde68a',
+                    plateBg: '#270c54'
+                }
+            };
+
+            var TAGLINES = [
+                'यादों का सफर, अपनों के संग',
+                'पुराने दोस्त, वही मुस्कान, नई यादें',
+                'डायट दरभंगा — जहाँ से सफर शुरू हुआ',
+                'मिलते रहें, मुस्कुराते रहें',
+                'एक बार डायटियन, हमेशा डायटियन'
+            ];
+
+            var FILTERS = {
+                none: 'none',
+                bright: 'brightness(1.14) contrast(1.06) saturate(1.08)',
+                warm: 'brightness(1.05) saturate(1.22) sepia(0.18)',
+                vintage: 'contrast(1.08) sepia(0.38) brightness(0.96)'
+            };
+
+            // =========================================================
+            // 2. APPLICATION STATE & DOM REFERENCES
+            // =========================================================
+            var state = {
+                image: null,
+                frame: 'circle',
+                theme: 'maroon',
+                sticker: 'festive_reunion',
+                filter: 'none',
+                tagline: TAGLINES[0],
+                photoX: 0,
+                photoY: 0,
+                photoScale: 1,
+                photoRotation: 0,
+                name: '',
+                session: '',
+                isDragging: false,
+                dragStartX: 0,
+                dragStartY: 0,
+                startPhotoX: 0,
+                startPhotoY: 0,
+                isPinching: false,
+                pinchStartDist: 0,
+                pinchStartScale: 1,
+                facingMode: 'user',
+                stream: null,
+                hasWarnedEmpty: false
+            };
+
+            var canvas = document.getElementById('posterCanvas');
+            if (!canvas || !canvas.getContext) return;
+            var ctx = canvas.getContext('2d');
+
+            var canvasWrap = document.getElementById('canvasWrap');
+            var adjustHint = document.getElementById('adjustHint');
+            var zoomSlider = document.getElementById('zoomSlider');
+            var zoomVal = document.getElementById('zoomVal');
+            var nameInput = document.getElementById('nameInput');
+            var sessionInput = document.getElementById('sessionInput');
+            var themeGrid = document.getElementById('themeGrid');
+            var taglineSelect = document.getElementById('taglineSelect');
+            var cameraBtn = document.getElementById('cameraBtn');
+            var galleryBtn = document.getElementById('galleryBtn');
+            var cameraInput = document.getElementById('cameraInput');
+            var galleryInput = document.getElementById('galleryInput');
+            var rotateBtn = document.getElementById('rotateBtn');
+            var resetBtn = document.getElementById('resetBtn');
+            var downloadBtn = document.getElementById('downloadBtn');
+            var shareBtn = document.getElementById('shareBtn');
+            var downloadModal = document.getElementById('downloadModal');
+            var modalShareBtn = document.getElementById('modalShareBtn');
+            var modalCloseBtn = document.getElementById('modalCloseBtn');
+            var emptyReminderModal = document.getElementById('emptyReminderModal');
+            var fillInfoBtn = document.getElementById('fillInfoBtn');
+            var skipDownloadBtn = document.getElementById('skipDownloadBtn');
+            var cameraModal = document.getElementById('cameraModal');
+            var closeCameraModal = document.getElementById('closeCameraModal');
+            var cameraVideo = document.getElementById('cameraVideo');
+            var switchCameraBtn = document.getElementById('switchCameraBtn');
+            var capturePhotoBtn = document.getElementById('capturePhotoBtn');
+            var toastEl = document.getElementById('toast');
+            var confettiCanvas = document.getElementById('confettiCanvas');
+
+            var toastTimer = null;
+
+            function showToast(msg) {
+                if (!toastEl) return;
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('show');
+                }, 2400);
+            }
+
+            function pulsePreview() {
+                if (!canvasWrap) return;
+                canvasWrap.classList.remove('preview-pulse');
+                void canvasWrap.offsetWidth;
+                canvasWrap.classList.add('preview-pulse');
+            }
+
+            // =========================================================
+            // 3. TAB SWITCHING (MANUAL ONLY — NEVER AUTO-SWITCH)
+            // =========================================================
+            function activateTab(tabName) {
+                document.querySelectorAll('.tab-btn').forEach(function (btn) {
+                    var isMatch = btn.getAttribute('data-tab') === tabName;
+                    btn.classList.toggle('active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    if (isMatch) {
+                        btn.classList.add('visited');
+                    }
+                });
+                document.querySelectorAll('.tab-panel').forEach(function (panel) {
+                    panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+                });
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activateTab(btn.getAttribute('data-tab'));
+                });
+            });
+
+            // =========================================================
+            // 4. BUILD DYNAMIC CONTROLS (THEMES & TAGLINES)
+            // =========================================================
+            if (themeGrid) {
+                Object.keys(THEMES).forEach(function (key) {
+                    var t = THEMES[key];
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'theme-btn' + (key === state.theme ? ' active' : '');
+                    btn.setAttribute('data-theme', key);
+                    btn.innerHTML = '<span class="swatch" style="background:' + t.swatch + '"></span><span>' + t.label + '</span>';
+                    btn.addEventListener('click', function () {
+                        state.theme = key;
+                        document.querySelectorAll('.theme-btn').forEach(function (b) {
+                            b.classList.toggle('active', b.getAttribute('data-theme') === key);
+                        });
+                        renderPoster();
+                        pulsePreview();
+                    });
+                    themeGrid.appendChild(btn);
+                });
+            }
+
+            if (taglineSelect) {
+                TAGLINES.forEach(function (line) {
+                    var opt = document.createElement('option');
+                    opt.value = line;
+                    opt.textContent = line;
+                    taglineSelect.appendChild(opt);
+                });
+            }
+
+            // =========================================================
+            // 5. WIDE, UPPER-MIDDLE FRAME GEOMETRY (1080 x 1350 HD)
+            // =========================================================
+            function getFrameBounds() {
+                if (state.frame === 'square') {
+                    return { type: 'rect', cx: 540, cy: 582, w: 700, h: 650, r: 34 };
+                }
+                if (state.frame === 'portrait') {
+                    return { type: 'rect', cx: 540, cy: 595, w: 590, h: 700, r: 34 };
+                }
+                return { type: 'circle', cx: 540, cy: 582, radius: 322 };
+            }
+
+            function clientToCanvas(clientX, clientY) {
+                var rect = canvas.getBoundingClientRect();
+                var scaleX = 1080 / (rect.width || 1);
+                var scaleY = 1350 / (rect.height || 1);
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            function isPointInsideFrame(clientX, clientY) {
+                var pt = clientToCanvas(clientX, clientY);
+                var b = getFrameBounds();
+                if (b.type === 'circle') {
+                    var dx = pt.x - b.cx;
+                    var dy = pt.y - b.cy;
+                    return (dx * dx + dy * dy) <= (b.radius * b.radius);
+                }
+                var left = b.cx - b.w / 2;
+                var top = b.cy - b.h / 2;
+                return pt.x >= left && pt.x <= left + b.w && pt.y >= top && pt.y <= top + b.h;
+            }
+
+            // =========================================================
+            // 6. CANVAS DRAWING HELPERS
+            // =========================================================
+            function drawRoundedRectPath(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+            }
+
+            function drawMandalaWatermark(cx, cy, maxR, color) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.strokeStyle = color;
+                ctx.globalAlpha = 0.08;
+                ctx.lineWidth = 2;
+
+                var rings = [maxR * 0.36, maxR * 0.6, maxR * 0.82, maxR];
+                for (var rIdx = 0; rIdx < rings.length; rIdx++) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, rings[rIdx], 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                var petals = 24;
+                for (var i = 0; i < petals; i++) {
+                    var angle = (Math.PI * 2 * i) / petals;
+                    ctx.save();
+                    ctx.rotate(angle);
+                    ctx.beginPath();
+                    ctx.moveTo(0, maxR * 0.28);
+                    ctx.quadraticCurveTo(maxR * 0.12, maxR * 0.64, 0, maxR);
+                    ctx.quadraticCurveTo(-maxR * 0.12, maxR * 0.64, 0, maxR * 0.28);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                ctx.restore();
+            }
+
+            function drawBokehLights(goldLight) {
+                var spots = [
+                    [110, 250, 40, 0.08], [970, 265, 48, 0.08],
+                    [115, 790, 34, 0.07], [965, 810, 42, 0.07],
+                    [190, 1180, 36, 0.08], [890, 1165, 44, 0.08],
+                    [540, 200, 62, 0.06]
+                ];
+                ctx.save();
+                for (var i = 0; i < spots.length; i++) {
+                    var s = spots[i];
+                    var grad = ctx.createRadialGradient(s[0], s[1], 2, s[0], s[1], s[2]);
+                    grad.addColorStop(0, goldLight);
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.globalAlpha = s[3];
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(s[0], s[1], s[2], 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function drawRoyalBorder(t) {
+                ctx.save();
+                ctx.strokeStyle = t.gold;
+                ctx.lineWidth = 6;
+                drawRoundedRectPath(ctx, 24, 24, 1032, 1302, 28);
+                ctx.stroke();
+
+                ctx.strokeStyle = t.goldLight;
+                ctx.lineWidth = 2;
+                drawRoundedRectPath(ctx, 38, 38, 1004, 1274, 20);
+                ctx.stroke();
+
+                var corners = [
+                    [42, 42, 1, 1],
+                    [1038, 42, -1, 1],
+                    [42, 1308, 1, -1],
+                    [1038, 1308, -1, -1]
+                ];
+                for (var i = 0; i < corners.length; i++) {
+                    var c = corners[i];
+                    ctx.save();
+                    ctx.translate(c[0], c[1]);
+                    ctx.scale(c[2], c[3]);
+                    ctx.strokeStyle = t.goldLight;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 44);
+                    ctx.quadraticCurveTo(0, 0, 44, 0);
+                    ctx.stroke();
+
+                    ctx.fillStyle = t.gold;
+                    ctx.beginPath();
+                    ctx.arc(13, 13, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.restore();
+            }
+
+            function drawToranGarland() {
+                ctx.save();
+                var startX = 76;
+                var endX = 1004;
+                var count = 15;
+                var step = (endX - startX) / (count - 1);
+
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(startX, 44);
+                ctx.quadraticCurveTo(540, 62, endX, 44);
+                ctx.stroke();
+
+                for (var i = 0; i < count; i++) {
+                    var x = startX + i * step;
+                    var tNorm = i / (count - 1);
+                    var sag = Math.sin(tNorm * Math.PI) * 11;
+                    var y = 45 + sag;
+
+                    ctx.fillStyle = '#15803d';
+                    ctx.beginPath();
+                    ctx.moveTo(x, y + 5);
+                    ctx.quadraticCurveTo(x - 11, y + 23, x, y + 35);
+                    ctx.quadraticCurveTo(x + 11, y + 23, x, y + 5);
+                    ctx.fill();
+
+                    ctx.fillStyle = (i % 2 === 0) ? '#f97316' : '#f59e0b';
+                    ctx.beginPath();
+                    ctx.arc(x, y + 7, 11, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(x, y + 7, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function drawDiya(x, y) {
+                ctx.save();
+                ctx.translate(x, y);
+
+                var glow = ctx.createRadialGradient(0, -28, 4, 0, -28, 44);
+                glow.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+                glow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, -28, 44, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(0, -48);
+                ctx.quadraticCurveTo(14, -24, 0, -9);
+                ctx.quadraticCurveTo(-14, -24, 0, -48);
+                ctx.fill();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.moveTo(0, -39);
+                ctx.quadraticCurveTo(7, -22, 0, -13);
+                ctx.quadraticCurveTo(-7, -22, 0, -39);
+                ctx.fill();
+
+                ctx.fillStyle = '#b45309';
+                ctx.beginPath();
+                ctx.moveTo(-34, -5);
+                ctx.quadraticCurveTo(0, 26, 34, -5);
+                ctx.quadraticCurveTo(0, 4, -34, -5);
+                ctx.fill();
+
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawStickerBadge(emoji, x, y, size) {
+                ctx.save();
+                ctx.font = size + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                ctx.shadowBlur = 10;
+                ctx.fillText(emoji, x, y);
+                ctx.restore();
+            }
+
+            function drawStickers() {
+                if (state.sticker === 'classic') {
+                    drawStickerBadge('✨', 92, 330, 40);
+                    drawStickerBadge('✨', 988, 330, 40);
+                    drawStickerBadge('✨', 92, 910, 38);
+                    drawStickerBadge('✨', 988, 910, 38);
+                    return;
+                }
+
+                if (state.sticker === 'festive_reunion') {
+                    drawStickerBadge('🎓', 92, 325, 52);
+                    drawStickerBadge('📜', 988, 325, 50);
+                    drawStickerBadge('🪷', 90, 905, 48);
+                    drawStickerBadge('🏺', 990, 905, 48);
+                    drawDiya(106, 1255);
+                    drawDiya(974, 1255);
+                    return;
+                }
+
+                if (state.sticker === 'academic') {
+                    drawStickerBadge('🎓', 92, 325, 54);
+                    drawStickerBadge('📜', 988, 325, 52);
+                    drawStickerBadge('📚', 90, 905, 48);
+                    drawStickerBadge('🏛️', 990, 905, 48);
+                    return;
+                }
+
+                if (state.sticker === 'traditional') {
+                    drawStickerBadge('🪷', 92, 325, 52);
+                    drawStickerBadge('🪷', 988, 325, 52);
+                    drawStickerBadge('🏺', 90, 905, 48);
+                    drawStickerBadge('🏺', 990, 905, 48);
+                    drawDiya(106, 1255);
+                    drawDiya(974, 1255);
+                }
+            }
+
+            function drawProudAlumniBadge(cx, cy, t) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.shadowColor = 'rgba(0,0,0,0.4)';
+                ctx.shadowBlur = 10;
+                ctx.shadowOffsetY = 3;
+
+                var grad = ctx.createLinearGradient(-235, -22, 235, 22);
+                grad.addColorStop(0, '#b45309');
+                grad.addColorStop(0.5, '#f59e0b');
+                grad.addColorStop(1, '#b45309');
+
+                ctx.fillStyle = grad;
+                ctx.strokeStyle = t.goldLight;
+                ctx.lineWidth = 2.8;
+                drawRoundedRectPath(ctx, -235, -23, 470, 46, 23);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '800 25px "Poppins", "Segoe UI", sans-serif';
+                ctx.fillText('★ Proud Alumni of DIET ★', 0, 1, 435);
+                ctx.restore();
+            }
+
+            function formatSessionText(raw) {
+                var trimmed = raw.trim();
+                if (!trimmed) {
+                    return 'सत्र: 2024-26';
+                }
+                if (trimmed.indexOf('सत्र') === 0) {
+                    return trimmed;
+                }
+                return 'सत्र: ' + trimmed;
+            }
+
+            function drawNameplate(cx, cy, t) {
+                var userName = state.name.trim() || 'आपका नाम';
+                var userSession = formatSessionText(state.session);
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                ctx.shadowBlur = 14;
+                ctx.shadowOffsetY = 4;
+
+                ctx.fillStyle = t.plateBg;
+                ctx.strokeStyle = t.gold;
+                ctx.lineWidth = 4;
+                drawRoundedRectPath(ctx, -380, -56, 760, 112, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = t.goldLight;
+                ctx.lineWidth = 1.5;
+                drawRoundedRectPath(ctx, -370, -47, 740, 94, 15);
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '800 44px "Noto Sans Devanagari", sans-serif';
+                ctx.fillText(userName, 0, -14, 690);
+
+                ctx.fillStyle = t.goldLight;
+                ctx.font = '700 28px "Noto Sans Devanagari", "Poppins", sans-serif';
+                ctx.fillText(userSession, 0, 29, 670);
+
+                ctx.restore();
+            }
+
+            // =========================================================
+            // 7. MAIN POSTER RENDERER (1080 x 1350 HD)
+            // =========================================================
+            function renderPoster() {
+                var t = THEMES[state.theme] || THEMES.maroon;
+                ctx.clearRect(0, 0, 1080, 1350);
+
+                // 1. Background gradient
+                var bgGrad = ctx.createLinearGradient(0, 0, 0, 1350);
+                bgGrad.addColorStop(0, t.bgTop);
+                bgGrad.addColorStop(0.5, t.bgMid);
+                bgGrad.addColorStop(1, t.bgBot);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, 1080, 1350);
+
+                // 2. Mandala & Bokeh
+                drawMandalaWatermark(540, 592, 480, t.goldLight);
+                drawBokehLights(t.goldLight);
+
+                // 3. Royal Double Border & Top Toran
+                drawRoyalBorder(t);
+                drawToranGarland();
+
+                // 4. Clean Spaced Header (Zero Overlap)
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                ctx.fillStyle = t.goldLight;
+                ctx.font = '700 25px "Noto Sans Devanagari", sans-serif';
+                ctx.fillText('जिला शिक्षा एवं प्रशिक्षण संस्थान (डायट), किलाघाट, दरभंगा', 540, 104, 940);
+
+                ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                ctx.shadowBlur = 12;
+                ctx.shadowOffsetY = 4;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '400 68px "Rozha One", "Yatra One", "Noto Sans Devanagari", serif';
+                ctx.fillText('एलुमनी मीट 2026', 540, 168, 920);
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = t.gold;
+                ctx.font = '700 29px "Noto Sans Devanagari", sans-serif';
+                ctx.fillText('रविवार, 20 दिसंबर 2026', 540, 222, 700);
+                ctx.restore();
+
+                // 5. Wide, Upper-Middle Photo Frame + Clipped User Photo
+                var b = getFrameBounds();
+
+                ctx.save();
+                if (b.type === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(b.cx, b.cy, b.radius, 0, Math.PI * 2);
+                    ctx.closePath();
+                } else {
+                    drawRoundedRectPath(ctx, b.cx - b.w / 2, b.cy - b.h / 2, b.w, b.h, b.r);
+                }
+
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+                ctx.fill();
+                ctx.clip();
+
+                if (state.image) {
+                    var img = state.image;
+                    var boxW = (b.type === 'circle') ? b.radius * 2 : b.w;
+                    var boxH = (b.type === 'circle') ? b.radius * 2 : b.h;
+                    var baseScale = Math.max(boxW / img.width, boxH / img.height);
+                    var drawW = img.width * baseScale * state.photoScale;
+                    var drawH = img.height * baseScale * state.photoScale;
+
+                    ctx.save();
+                    ctx.translate(b.cx + state.photoX, b.cy + state.photoY);
+                    ctx.rotate((state.photoRotation * Math.PI) / 180);
+                    ctx.filter = FILTERS[state.filter] || 'none';
+                    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                    ctx.restore();
+                } else {
+                    ctx.fillStyle = 'rgba(255, 248, 235, 0.85)';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.font = '700 34px "Noto Sans Devanagari", sans-serif';
+                    ctx.fillText('📸 यहाँ आपकी फोटो दिखेगी', b.cx, b.cy);
+                }
+                ctx.restore();
+
+                // Ornate Golden Double Ring / Frame Border
+                ctx.save();
+                ctx.shadowColor = 'rgba(0,0,0,0.4)';
+                ctx.shadowBlur = 16;
+                ctx.strokeStyle = t.gold;
+                ctx.lineWidth = 10;
+                if (b.type === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(b.cx, b.cy, b.radius + 3, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+                    ctx.strokeStyle = t.goldLight;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(b.cx, b.cy, b.radius + 14, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else {
+                    drawRoundedRectPath(ctx, b.cx - b.w / 2 - 3, b.cy - b.h / 2 - 3, b.w + 6, b.h + 6, b.r + 3);
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+                    ctx.strokeStyle = t.goldLight;
+                    ctx.lineWidth = 3;
+                    drawRoundedRectPath(ctx, b.cx - b.w / 2 - 13, b.cy - b.h / 2 - 13, b.w + 26, b.h + 26, b.r + 10);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // 6. Stickers & Diyas
+                drawStickers();
+
+                // 7. Proud Alumni Badge & Nameplate (Placed lower below photo, close to each other)
+                var badgeY = (state.frame === 'portrait') ? 1012 : 998;
+                var plateY = (state.frame === 'portrait') ? 1114 : 1102;
+                drawProudAlumniBadge(540, badgeY, t);
+                drawNameplate(540, plateY, t);
+
+                // 8. Bottom Tagline (Never includes credit)
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = t.goldLight;
+                ctx.font = '700 30px "Yatra One", "Noto Sans Devanagari", serif';
+                ctx.fillText('“ ' + state.tagline + ' ”', 540, 1248, 720);
+                ctx.restore();
+            }
+
+            // =========================================================
+            // 8. PHOTO LOADING & CONTROLS (NO AUTO TAB SWITCH)
+            // =========================================================
+            function applyNewImage(img, toastText) {
+                state.image = img;
+                state.photoX = 0;
+                state.photoY = 0;
+                state.photoScale = 1;
+                state.photoRotation = 0;
+                if (adjustHint) adjustHint.classList.add('hidden');
+                if (zoomSlider) zoomSlider.value = '1';
+                if (zoomVal) zoomVal.textContent = '100%';
+                renderPoster();
+                showToast(toastText);
+            }
+
+            function loadImageFromFile(file) {
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (evt) {
+                    var img = new Image();
+                    img.onload = function () {
+                        applyNewImage(img, 'फोटो जुड़ गई! उंगली से खिसकाएँ या ज़ूम करें');
+                    };
+                    img.src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function isMobileDevice() {
+                return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+            }
+
+            canvas.addEventListener('click', function (e) {
+                if (!state.image && isPointInsideFrame(e.clientX, e.clientY) && galleryInput) {
+                    galleryInput.value = '';
+                    galleryInput.click();
+                }
+            });
+
+            if (cameraBtn) {
+                cameraBtn.addEventListener('click', function () {
+                    if (isMobileDevice() || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        if (cameraInput) {
+                            cameraInput.value = '';
+                            cameraInput.click();
+                        }
+                    } else {
+                        openDesktopCamera();
+                    }
+                });
+            }
+
+            if (galleryBtn && galleryInput) {
+                galleryBtn.addEventListener('click', function () {
+                    galleryInput.value = '';
+                    galleryInput.click();
+                });
+            }
+
+            if (cameraInput) {
+                cameraInput.addEventListener('change', function (e) {
+                    if (e.target.files && e.target.files[0]) {
+                        loadImageFromFile(e.target.files[0]);
+                    }
+                });
+            }
+
+            if (galleryInput) {
+                galleryInput.addEventListener('change', function (e) {
+                    if (e.target.files && e.target.files[0]) {
+                        loadImageFromFile(e.target.files[0]);
+                    }
+                });
+            }
+
+            // Desktop WebRTC Camera Modal
+            function stopCameraStream() {
+                if (state.stream) {
+                    state.stream.getTracks().forEach(function (track) { track.stop(); });
+                    state.stream = null;
+                }
+                if (cameraVideo) cameraVideo.srcObject = null;
+            }
+
+            function openDesktopCamera() {
+                stopCameraStream();
+                navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+                    audio: false
+                }).then(function (stream) {
+                    state.stream = stream;
+                    if (cameraVideo) cameraVideo.srcObject = stream;
+                    if (cameraModal) cameraModal.classList.add('open');
+                }).catch(function () {
+                    if (cameraInput) {
+                        cameraInput.value = '';
+                        cameraInput.click();
+                    }
+                });
+            }
+
+            if (closeCameraModal) {
+                closeCameraModal.addEventListener('click', function () {
+                    stopCameraStream();
+                    if (cameraModal) cameraModal.classList.remove('open');
+                });
+            }
+
+            if (switchCameraBtn) {
+                switchCameraBtn.addEventListener('click', function () {
+                    state.facingMode = (state.facingMode === 'user') ? 'environment' : 'user';
+                    openDesktopCamera();
+                });
+            }
+
+            if (capturePhotoBtn) {
+                capturePhotoBtn.addEventListener('click', function () {
+                    if (!cameraVideo || !cameraVideo.videoWidth) return;
+                    var temp = document.createElement('canvas');
+                    temp.width = cameraVideo.videoWidth;
+                    temp.height = cameraVideo.videoHeight;
+                    temp.getContext('2d').drawImage(cameraVideo, 0, 0);
+                    var img = new Image();
+                    img.onload = function () {
+                        stopCameraStream();
+                        if (cameraModal) cameraModal.classList.remove('open');
+                        applyNewImage(img, 'फोटो कैप्चर हो गई!');
+                    };
+                    img.src = temp.toDataURL('image/png');
+                });
+            }
+
+            // Directional Nudge Buttons (Tap + Press-and-Hold)
+            var nudgeTimer = null;
+            document.querySelectorAll('.nudge-btn').forEach(function (btn) {
+                var dx = parseInt(btn.getAttribute('data-dx'), 10) || 0;
+                var dy = parseInt(btn.getAttribute('data-dy'), 10) || 0;
+
+                function moveOnce() {
+                    if (!state.image) return;
+                    state.photoX += dx;
+                    state.photoY += dy;
+                    renderPoster();
+                }
+
+                function startHold(e) {
+                    e.preventDefault();
+                    moveOnce();
+                    clearInterval(nudgeTimer);
+                    nudgeTimer = setInterval(moveOnce, 75);
+                }
+
+                function stopHold() {
+                    clearInterval(nudgeTimer);
+                }
+
+                btn.addEventListener('mousedown', startHold);
+                btn.addEventListener('touchstart', startHold, { passive: false });
+                btn.addEventListener('mouseup', stopHold);
+                btn.addEventListener('mouseleave', stopHold);
+                btn.addEventListener('touchend', stopHold);
+                btn.addEventListener('touchcancel', stopHold);
+            });
+
+            if (rotateBtn) {
+                rotateBtn.addEventListener('click', function () {
+                    if (!state.image) return;
+                    state.photoRotation = (state.photoRotation + 90) % 360;
+                    renderPoster();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    if (!state.image) return;
+                    state.photoX = 0;
+                    state.photoY = 0;
+                    state.photoScale = 1;
+                    state.photoRotation = 0;
+                    if (zoomSlider) zoomSlider.value = '1';
+                    if (zoomVal) zoomVal.textContent = '100%';
+                    renderPoster();
+                });
+            }
+
+            function setZoom(val) {
+                var clamped = Math.min(3.5, Math.max(0.5, val));
+                state.photoScale = clamped;
+                if (zoomSlider) zoomSlider.value = clamped.toFixed(2);
+                if (zoomVal) zoomVal.textContent = Math.round(clamped * 100) + '%';
+                renderPoster();
+            }
+
+            if (zoomSlider) {
+                zoomSlider.addEventListener('input', function () {
+                    setZoom(parseFloat(zoomSlider.value));
+                });
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    state.filter = btn.getAttribute('data-filter') || 'none';
+                    document.querySelectorAll('.filter-btn').forEach(function (b) {
+                        b.classList.toggle('active', b === btn);
+                    });
+                    renderPoster();
+                });
+            });
+
+            document.querySelectorAll('.frame-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    state.frame = btn.getAttribute('data-frame') || 'circle';
+                    document.querySelectorAll('.frame-btn').forEach(function (b) {
+                        b.classList.toggle('active', b === btn);
+                    });
+                    renderPoster();
+                });
+            });
+
+            document.querySelectorAll('.sticker-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    state.sticker = btn.getAttribute('data-sticker') || 'festive_reunion';
+                    document.querySelectorAll('.sticker-btn').forEach(function (b) {
+                        b.classList.toggle('active', b === btn);
+                    });
+                    renderPoster();
+                    pulsePreview();
+                });
+            });
+
+            if (nameInput) {
+                nameInput.addEventListener('input', function () {
+                    state.name = nameInput.value;
+                    renderPoster();
+                });
+            }
+
+            if (sessionInput) {
+                sessionInput.addEventListener('input', function () {
+                    state.session = sessionInput.value;
+                    renderPoster();
+                });
+            }
+
+            if (taglineSelect) {
+                taglineSelect.addEventListener('change', function () {
+                    state.tagline = taglineSelect.value;
+                    renderPoster();
+                });
+            }
+
+            // =========================================================
+            // 9. SMART TOUCH (1-FINGER PAN + 2-FINGER PINCH + PAGE SCROLL)
+            // =========================================================
+            function getTouchDist(touches) {
+                var dx = touches[0].clientX - touches[1].clientX;
+                var dy = touches[0].clientY - touches[1].clientY;
+                return Math.sqrt(dx * dx + dy * dy);
+            }
+
+            canvas.addEventListener('touchstart', function (e) {
+                if (!state.image) return;
+
+                if (e.touches.length === 2) {
+                    if (e.cancelable) e.preventDefault();
+                    state.isDragging = false;
+                    state.isPinching = true;
+                    state.pinchStartDist = getTouchDist(e.touches) || 1;
+                    state.pinchStartScale = state.photoScale;
+                    return;
+                }
+
+                if (e.touches.length === 1) {
+                    var t0 = e.touches[0];
+                    if (isPointInsideFrame(t0.clientX, t0.clientY)) {
+                        if (e.cancelable) e.preventDefault();
+                        state.isDragging = true;
+                        state.dragStartX = t0.clientX;
+                        state.dragStartY = t0.clientY;
+                        state.startPhotoX = state.photoX;
+                        state.startPhotoY = state.photoY;
+                    } else {
+                        state.isDragging = false;
+                    }
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', function (e) {
+                if (!state.image) return;
+
+                if (state.isPinching && e.touches.length === 2) {
+                    if (e.cancelable) e.preventDefault();
+                    var dist = getTouchDist(e.touches);
+                    if (dist > 0 && state.pinchStartDist > 0) {
+                        setZoom(state.pinchStartScale * (dist / state.pinchStartDist));
+                    }
+                    return;
+                }
+
+                if (state.isDragging && e.touches.length === 1) {
+                    if (e.cancelable) e.preventDefault();
+                    var t0 = e.touches[0];
+                    var rect = canvas.getBoundingClientRect();
+                    var factor = 1080 / (rect.width || 260);
+                    state.photoX = state.startPhotoX + (t0.clientX - state.dragStartX) * factor;
+                    state.photoY = state.startPhotoY + (t0.clientY - state.dragStartY) * factor;
+                    renderPoster();
+                }
+            }, { passive: false });
+
+            function endTouch(e) {
+                if (!e.touches || e.touches.length < 2) {
+                    state.isPinching = false;
+                }
+                if (!e.touches || e.touches.length === 0) {
+                    state.isDragging = false;
+                }
+            }
+
+            window.addEventListener('touchend', endTouch);
+            window.addEventListener('touchcancel', endTouch);
+
+            // Desktop Mouse Drag & Wheel Zoom
+            canvas.addEventListener('mousedown', function (e) {
+                if (!state.image) return;
+                if (!isPointInsideFrame(e.clientX, e.clientY)) return;
+                state.isDragging = true;
+                state.dragStartX = e.clientX;
+                state.dragStartY = e.clientY;
+                state.startPhotoX = state.photoX;
+                state.startPhotoY = state.photoY;
+            });
+
+            window.addEventListener('mousemove', function (e) {
+                if (!state.isDragging || !state.image) return;
+                var rect = canvas.getBoundingClientRect();
+                var factor = 1080 / (rect.width || 260);
+                state.photoX = state.startPhotoX + (e.clientX - state.dragStartX) * factor;
+                state.photoY = state.startPhotoY + (e.clientY - state.dragStartY) * factor;
+                renderPoster();
+            });
+
+            window.addEventListener('mouseup', function () {
+                state.isDragging = false;
+            });
+
+            canvas.addEventListener('wheel', function (e) {
+                if (!state.image || !isPointInsideFrame(e.clientX, e.clientY)) return;
+                e.preventDefault();
+                setZoom(state.photoScale + (e.deltaY < 0 ? 0.08 : -0.08));
+            }, { passive: false });
+
+            // =========================================================
+            // 10. DOWNLOAD, POPUP MODAL, SHARE & CONFETTI
+            // =========================================================
+            function launchConfetti() {
+                if (!confettiCanvas || !confettiCanvas.getContext) return;
+                var c = confettiCanvas;
+                var cctx = c.getContext('2d');
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+
+                var colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#ec4899', '#fde047'];
+                var pieces = [];
+                for (var i = 0; i < 65; i++) {
+                    pieces.push({
+                        x: Math.random() * c.width,
+                        y: -20 - Math.random() * 140,
+                        w: 6 + Math.random() * 6,
+                        h: 10 + Math.random() * 8,
+                        vx: (Math.random() - 0.5) * 4,
+                        vy: 3 + Math.random() * 4,
+                        rot: Math.random() * 360,
+                        vr: (Math.random() - 0.5) * 10,
+                        color: colors[i % colors.length]
+                    });
+                }
+
+                var frames = 0;
+                function step() {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                    frames++;
+                    for (var j = 0; j < pieces.length; j++) {
+                        var p = pieces[j];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.vr;
+                        cctx.save();
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rot * Math.PI) / 180);
+                        cctx.fillStyle = p.color;
+                        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        cctx.restore();
+                    }
+                    if (frames < 95) {
+                        requestAnimationFrame(step);
+                    } else {
+                        cctx.clearRect(0, 0, c.width, c.height);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            function triggerDownload() {
+                var link = document.createElement('a');
+                var safeName = (state.name.trim() || 'DIET_Alumni_2026').replace(/\s+/g, '_');
+                link.download = safeName + '_Alumni_Meet_2026.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            function executeDownloadFlow() {
+                triggerDownload();
+                launchConfetti();
+                if (downloadModal) downloadModal.classList.add('open');
+            }
+
+            function triggerShare() {
+                var caption = 'डायट किलाघाट, दरभंगा — एलुमनी मीट 2026 (रविवार, 20 दिसंबर 2026) 🎉\nProud Alumni of DIET!';
+                if (navigator.share && canvas.toBlob) {
+                    canvas.toBlob(function (blob) {
+                        if (!blob) {
+                            triggerDownload();
+                            showToast('पोस्टर सेव हो गया — WhatsApp/Instagram पर शेयर करें!');
+                            return;
+                        }
+                        var file = new File([blob], 'DIET_Darbhanga_Alumni_2026.png', { type: 'image/png' });
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            navigator.share({
+                                title: 'डायट दरभंगा — एलुमनी मीट 2026',
+                                text: caption,
+                                files: [file]
+                            }).catch(function () {});
+                        } else {
+                            triggerDownload();
+                            showToast('पोस्टर सेव हो गया — WhatsApp/Instagram पर शेयर करें!');
+                        }
+                    }, 'image/png', 1.0);
+                } else {
+                    triggerDownload();
+                    showToast('पोस्टर सेव हो गया — WhatsApp/Instagram पर शेयर करें!');
+                }
+            }
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function () {
+                    var isNameEmpty = !state.name.trim();
+                    var isSessionEmpty = !state.session.trim();
+                    if ((isNameEmpty || isSessionEmpty) && !state.hasWarnedEmpty) {
+                        state.hasWarnedEmpty = true;
+                        if (emptyReminderModal) {
+                            emptyReminderModal.classList.add('open');
+                        }
+                        return;
+                    }
+                    executeDownloadFlow();
+                });
+            }
+
+            if (fillInfoBtn) {
+                fillInfoBtn.addEventListener('click', function () {
+                    if (emptyReminderModal) emptyReminderModal.classList.remove('open');
+                    if (!state.name.trim() && nameInput) {
+                        nameInput.focus();
+                    } else if (!state.session.trim() && sessionInput) {
+                        sessionInput.focus();
+                    }
+                });
+            }
+
+            if (skipDownloadBtn) {
+                skipDownloadBtn.addEventListener('click', function () {
+                    if (emptyReminderModal) emptyReminderModal.classList.remove('open');
+                    executeDownloadFlow();
+                });
+            }
+
+            if (emptyReminderModal) {
+                emptyReminderModal.addEventListener('click', function (e) {
+                    if (e.target === emptyReminderModal) {
+                        emptyReminderModal.classList.remove('open');
+                    }
+                });
+            }
+
+            if (shareBtn) {
+                shareBtn.addEventListener('click', triggerShare);
+            }
+
+            if (modalShareBtn) {
+                modalShareBtn.addEventListener('click', function () {
+                    if (downloadModal) downloadModal.classList.remove('open');
+                    triggerShare();
+                });
+            }
+
+            if (modalCloseBtn) {
+                modalCloseBtn.addEventListener('click', function () {
+                    if (downloadModal) downloadModal.classList.remove('open');
+                });
+            }
+
+            if (downloadModal) {
+                downloadModal.addEventListener('click', function (e) {
+                    if (e.target === downloadModal) {
+                        downloadModal.classList.remove('open');
+                    }
+                });
+            }
+
+            // =========================================================
+            // 11. INITIAL RENDER
+            // =========================================================
+            renderPoster();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    renderPoster();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
